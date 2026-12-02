@@ -1,0 +1,757 @@
+[
+  {
+    "type": "uplink",
+    "description": "WS-DP: differential pressure 0.25 in. WC and battery 3.05 V",
+    "input": {
+      "bytes": [
+        170,
+        0,
+        0,
+        0,
+        128,
+        62,
+        3,
+        51,
+        51,
+        67,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "pressure": 0.25,
+        "batteryVoltage": 3.05,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-DP: negative differential pressure -0.12 in. WC and battery 2.98 V",
+    "input": {
+      "bytes": [
+        170,
+        0,
+        143,
+        194,
+        245,
+        189,
+        3,
+        82,
+        184,
+        62,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "pressure": -0.12,
+        "batteryVoltage": 2.98,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-HT: relative humidity 45.2 %, room temperature 71.6 F (22 C) and battery 3.1 V",
+    "input": {
+      "bytes": [
+        170,
+        2,
+        205,
+        204,
+        52,
+        66,
+        1,
+        51,
+        51,
+        143,
+        66,
+        3,
+        102,
+        102,
+        70,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "humidity": 45.2,
+        "temperature": 22,
+        "temperatureF": 71.6,
+        "batteryVoltage": 3.1,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-TI: thermistor probe temperature 41.9 F (5.5 C) and battery 3.12 V",
+    "input": {
+      "bytes": [
+        170,
+        8,
+        154,
+        153,
+        39,
+        66,
+        3,
+        20,
+        174,
+        71,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "probeTemperature": 5.5,
+        "probeTemperatureF": 41.9,
+        "batteryVoltage": 3.12,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-TI: thermistor probe temperature below freezing -4.0 F (-20 C) and battery 3.2 V",
+    "input": {
+      "bytes": [
+        170,
+        8,
+        0,
+        0,
+        128,
+        192,
+        3,
+        205,
+        204,
+        76,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "probeTemperature": -20,
+        "probeTemperatureF": -4,
+        "batteryVoltage": 3.2,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-AI: 4-20 mA input 12.34 mA and battery 3.08 V",
+    "input": {
+      "bytes": [
+        170,
+        7,
+        164,
+        112,
+        69,
+        65,
+        3,
+        184,
+        30,
+        69,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "current": 12.34,
+        "batteryVoltage": 3.08,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-VI: 0-10 VDC input 4.56 V and battery 3.08 V",
+    "input": {
+      "bytes": [
+        170,
+        6,
+        133,
+        235,
+        145,
+        64,
+        3,
+        184,
+        30,
+        69,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "voltage": 4.56,
+        "batteryVoltage": 3.08,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-CI: dry contact closed and battery 3.1 V",
+    "input": {
+      "bytes": [
+        170,
+        4,
+        0,
+        0,
+        128,
+        63,
+        3,
+        102,
+        102,
+        70,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "contactClosed": true,
+        "batteryVoltage": 3.1,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-CI: dry contact open and battery 3.1 V",
+    "input": {
+      "bytes": [
+        170,
+        4,
+        0,
+        0,
+        0,
+        0,
+        3,
+        102,
+        102,
+        70,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "contactClosed": false,
+        "batteryVoltage": 3.1,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-G: gauge pressure 12.47 PSI and battery 3.12 V",
+    "input": {
+      "bytes": [
+        170,
+        19,
+        31,
+        133,
+        71,
+        65,
+        3,
+        20,
+        174,
+        71,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "gaugeDiffPressure": 12.47,
+        "batteryVoltage": 3.12,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WS-W: wet/wet differential pressure 4.2 PSI and battery 3.09 V",
+    "input": {
+      "bytes": [
+        170,
+        19,
+        102,
+        102,
+        134,
+        64,
+        3,
+        143,
+        194,
+        69,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "gaugeDiffPressure": 4.2,
+        "batteryVoltage": 3.09,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WM: differential pressure 0.51 in. WC, humidity 45.2 %, room temperature 71.6 F, probe temperature 38.3 F and battery 3.04 V",
+    "input": {
+      "bytes": [
+        170,
+        0,
+        92,
+        143,
+        2,
+        63,
+        2,
+        205,
+        204,
+        52,
+        66,
+        1,
+        51,
+        51,
+        143,
+        66,
+        8,
+        51,
+        51,
+        25,
+        66,
+        3,
+        92,
+        143,
+        66,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "pressure": 0.51,
+        "humidity": 45.2,
+        "temperature": 22,
+        "temperatureF": 71.6,
+        "probeTemperature": 3.5,
+        "probeTemperatureF": 38.3,
+        "batteryVoltage": 3.04,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WM: humidity 90.61 %, room temperature 80.73 F, probe temperature 41.9 F and battery 3.03 V",
+    "input": {
+      "bytes": [
+        170,
+        3,
+        133,
+        235,
+        65,
+        64,
+        1,
+        195,
+        117,
+        161,
+        66,
+        2,
+        82,
+        56,
+        181,
+        66,
+        8,
+        154,
+        153,
+        39,
+        66
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "humidity": 90.61,
+        "temperature": 27.07,
+        "temperatureF": 80.73,
+        "probeTemperature": 5.5,
+        "probeTemperatureF": 41.9,
+        "batteryVoltage": 3.03,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WM: gauge pressure 15.2 PSI, 4-20 mA input 8.5 mA and battery 3.05 V",
+    "input": {
+      "bytes": [
+        170,
+        19,
+        51,
+        51,
+        115,
+        65,
+        7,
+        0,
+        0,
+        8,
+        65,
+        3,
+        51,
+        51,
+        67,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "gaugeDiffPressure": 15.2,
+        "current": 8.5,
+        "batteryVoltage": 3.05,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "WM: differential pressure 0.8 in. WC, gauge pressure 22.5 PSI, 0-10 VDC input 6.1 V and battery 3.02 V",
+    "input": {
+      "bytes": [
+        170,
+        0,
+        205,
+        204,
+        76,
+        63,
+        19,
+        0,
+        0,
+        180,
+        65,
+        6,
+        51,
+        51,
+        195,
+        64,
+        3,
+        174,
+        71,
+        65,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "pressure": 0.8,
+        "gaugeDiffPressure": 22.5,
+        "voltage": 6.1,
+        "batteryVoltage": 3.02,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "unknown sensor type 9 is ignored with a warning",
+    "input": {
+      "bytes": [
+        170,
+        9,
+        0,
+        0,
+        192,
+        63,
+        3,
+        0,
+        0,
+        64,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "batteryVoltage": 3,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": [
+        "unknown sensor type 9 ignored"
+      ]
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "unexpected header byte is decoded with a warning",
+    "input": {
+      "bytes": [
+        171,
+        3,
+        0,
+        0,
+        64,
+        64
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "batteryVoltage": 3,
+        "payloadVersion": 171
+      },
+      "errors": [],
+      "warnings": [
+        "unexpected header byte 0xab (expected 0xaa)"
+      ]
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "trailing bytes after the last complete block are ignored with a warning",
+    "input": {
+      "bytes": [
+        170,
+        3,
+        0,
+        0,
+        64,
+        64,
+        1,
+        2
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "batteryVoltage": 3,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": [
+        "payload length is not header + n x 5 bytes; trailing bytes ignored"
+      ]
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "more than 10 blocks: only the first 10 are decoded, with a warning",
+    "input": {
+      "bytes": [
+        170,
+        3,
+        0,
+        0,
+        64,
+        64,
+        3,
+        0,
+        0,
+        64,
+        64,
+        3,
+        0,
+        0,
+        64,
+        64,
+        3,
+        0,
+        0,
+        64,
+        64,
+        3,
+        0,
+        0,
+        64,
+        64,
+        3,
+        0,
+        0,
+        64,
+        64,
+        3,
+        0,
+        0,
+        64,
+        64,
+        3,
+        0,
+        0,
+        64,
+        64,
+        3,
+        0,
+        0,
+        64,
+        64,
+        3,
+        0,
+        0,
+        64,
+        64,
+        2,
+        0,
+        0,
+        72,
+        66
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "batteryVoltage": 3,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": [
+        "more than 10 blocks; blocks after the 10th ignored"
+      ]
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "non-finite value is ignored with a warning",
+    "input": {
+      "bytes": [
+        170,
+        3,
+        0,
+        0,
+        128,
+        127,
+        2,
+        0,
+        0,
+        72,
+        66
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "data": {
+        "humidity": 50,
+        "payloadVersion": 170
+      },
+      "errors": [],
+      "warnings": [
+        "invalid value for batteryVoltage ignored"
+      ]
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "fail decode uplink with header byte only",
+    "input": {
+      "bytes": [
+        170
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "errors": [
+        "Invalid uplink payload: expected a header byte and at least one 5-byte block"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "fail decode uplink with an incomplete block",
+    "input": {
+      "bytes": [
+        170,
+        3,
+        0,
+        0
+      ],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "errors": [
+        "Invalid uplink payload: expected a header byte and at least one 5-byte block"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "fail decode uplink with no bytes",
+    "input": {
+      "bytes": [],
+      "fPort": 1,
+      "recvTime": "2026-12-01T12:00:00.000Z"
+    },
+    "output": {
+      "errors": [
+        "Invalid uplink payload: expected a header byte and at least one 5-byte block"
+      ],
+      "warnings": []
+    }
+  }
+]
