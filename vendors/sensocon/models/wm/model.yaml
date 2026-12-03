@@ -1,0 +1,78 @@
+# Commercial name of the model
+name: WM Wireless Multi-Variable Sensor
+# Functional description of the product. Maximum 500 characters.
+description: "Wireless multi-variable sensor: up to three measurements in one housing (differential pressure in. WC, gauge or wet/wet pressure PSI, humidity and temperature, 4-20 mA, 0-10 VDC or thermistor probe), plus battery voltage. Class A, 19 dBm transmit power, -130 dBm receive sensitivity, AES-128, up to 10 miles (16 km) line-of-sight. Powered by 2x CR123A lithium batteries, 1-5 years, 10 minute minimum interval. -20 to 65 °C with a DP sensor, otherwise -40 to 65 °C. IP65."
+# Logo of the device
+logo: wm.png
+
+# ID(s) of the profile that defines the LoRaWAN characteristics of this model.
+# id: as defined under /profiles.
+# lorawanDeviceProfileID: as defined by LoRa Alliance in https://read.uberflip.com/i/1507778-lora-alliance-vendor-id-apr2026/.
+# The lorawanDeviceProfileID consists of 8 upper-case hexadecimal characters, 4 characters for VendorID + 4 characters for VendorProfileID. Please consider using single (') or double (") quotation.
+deviceProfileIds:
+  - id: sensocon_RFGroup1_1.0.3a_classA
+    lorawanDeviceProfileID: ''
+  - id: sensocon_RFGroup2_1.0.3a_classA
+    lorawanDeviceProfileID: ''
+
+# You may optionally customize any of the following settings to override the generic value set in LoRaWAN device profiles associated with your model. Leave empty if you want to keep the Device Profile settings.
+# Maximum device TX Conducted output power in dBm.
+maxTxPower:
+# Minimum device TX Conducted output power in dBm.
+minTxPower:
+# Maximum device TX Radiated output power in dBm.
+maxTxEIRP:
+# Minimum device TX Radiated output power in dBm.
+minTxEIRP:
+# Typical mobility profile of the device. Possible values are 'near_static' (also valid for static devices), 'walking_speed', 'vehicular_speed'
+# or 'random' (not known, changes over time).
+motionIndicator: near_static
+
+# Is your device certified by the LoRa Alliance? Possible values: true, false.
+LoRaWANCertified: false
+# Always mandatory: `<vendorId>:<modelName>:<modelVersion>` (You should have only one per model)
+# Format: `<8 characters max>:<16 characters max>:<digits only>`
+# Be careful: Once you chose a model, it cannot be changed later
+modelId: sensocon:wm:1
+# <vendorId>:<protocolName>:<protocolVersion> Needed for linking the model with a specific driver -> must be the same one used in driver.yaml in the corresponding model (You might have several ones)
+# Format: `<8 characters max>:<16 characters max>:<digits only>`
+# Be careful: Once you chose a protocolId, it cannot be changed later
+protocolId:
+  - sensocon:sd-0178:1
+# Informative, maintained by Netmore: true when the driver of the first protocolId above ships a
+# BACnet/Modbus mapping (mapping.json, in Netmore's private catalog), so that the device can be
+# exposed through the BACnet and Modbus gateways. Checked: true requires that mapping.
+supportedBACnetModbus: false
+# DataSheet URL (optional)
+specificationURL: https://sensocon.com/media/hexaattachment/products/attachments/Sensocon_LoRaWAN_Wireless_Multivariable_Sensor_WM_Datasheet.pdf
+# User Guide URL (optional)
+userGuideURL:
+# Informative, maintained by Netmore: the points that the private extractPoints of the driver of the first
+# protocolId above emits for this model, as <sensor>:<unitId> (ontology: https://github.com/actility/device-catalog/blob/main/template/sample-vendor/drivers/ONTOLOGY.md).
+# Leave it empty in a contribution: it is checked against the extractPoints output and a sensor that
+# is never emitted is removed.
+sensors:
+# Driver examples
+# A list of examples description that are compatible with this model
+examples:
+  sensocon:sd-0178:1:
+    - "WM: differential pressure 0.51 in. WC, humidity 45.2 %, room temperature 71.6 F, probe temperature 38.3 F and battery 3.04 V"
+    - "WM: humidity 90.61 %, room temperature 80.73 F, probe temperature 41.9 F and battery 3.03 V"
+    - "WM: gauge pressure 15.2 PSI, 4-20 mA input 8.5 mA and battery 3.05 V"
+    - "WM: differential pressure 0.8 in. WC, gauge pressure 22.5 PSI, 0-10 VDC input 6.1 V and battery 3.02 V"
+    - "WM: differential pressure 0.51 in. WC, humidity 45.2 %, room temperature 71.6 F, probe temperature 38.3 F and battery 3.04 V"
+    - "WM: humidity 90.61 %, room temperature 80.73 F, probe temperature 41.9 F and battery 3.03 V"
+    - "WM: gauge pressure 15.2 PSI, 4-20 mA input 8.5 mA and battery 3.05 V"
+    - "WM: differential pressure 0.8 in. WC, gauge pressure 22.5 PSI, 0-10 VDC input 6.1 V and battery 3.02 V"
+    - "unknown sensor type 9 is ignored with a warning"
+    - "unexpected header byte is decoded with a warning"
+    - "trailing bytes after the last complete block are ignored with a warning"
+    - "more than 10 blocks: only the first 10 are decoded, with a warning"
+    - "non-finite value is ignored with a warning"
+    - "fail decode uplink with header byte only"
+    - "fail decode uplink with an incomplete block"
+    - "fail decode uplink with no bytes"
+
+LoRaWANRelay:
+  canOperateAsARelay: false
+  defaultRelayActivation: false
