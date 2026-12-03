@@ -1296,6 +1296,86 @@
     }
   },
   {
+    "description": "Steam Trap Measurement - ok",
+    "type": "uplink",
+    "input": {
+      "bytes": "90ebc309940b0e09ac00",
+      "recvTime": "2026-03-09T14:25:53.246073768Z",
+      "fPort": 17
+    },
+    "output": {
+      "data": {
+        "message_name": "sts_measurement",
+        "message_version": 0,
+        "sts_ambient_temperature": 21.5,
+        "sts_condensate_temperature": 142,
+        "sts_spl_db": 18.5,
+        "sts_status": "ok",
+        "timestamp": "2026-03-09T14:25:00.000Z"
+      }
+    }
+  },
+  {
+    "description": "Steam Trap Measurement - leaking",
+    "type": "uplink",
+    "input": {
+      "bytes": "90ebc32a9c8b1789b800",
+      "recvTime": "2026-03-09T14:25:53.246073768Z",
+      "fPort": 17
+    },
+    "output": {
+      "data": {
+        "message_name": "sts_measurement",
+        "message_version": 0,
+        "sts_ambient_temperature": 23,
+        "sts_condensate_temperature": 151.5,
+        "sts_spl_db": 78.25,
+        "sts_status": "leaking",
+        "timestamp": "2026-03-09T14:25:00.000Z"
+      }
+    }
+  },
+  {
+    "description": "Steam Trap Measurement - blocked",
+    "type": "uplink",
+    "input": {
+      "bytes": "90ebc349480a1b09a200",
+      "recvTime": "2026-03-09T14:25:53.246073768Z",
+      "fPort": 17
+    },
+    "output": {
+      "data": {
+        "message_name": "sts_measurement",
+        "message_version": 0,
+        "sts_ambient_temperature": 20.25,
+        "sts_condensate_temperature": 38.75,
+        "sts_spl_db": 12.5,
+        "sts_status": "blocked",
+        "timestamp": "2026-03-09T14:25:00.000Z"
+      }
+    }
+  },
+  {
+    "description": "Steam Trap Measurement - steam on condensate side",
+    "type": "uplink",
+    "input": {
+      "bytes": "90ebc36a5c0b1e09c400",
+      "recvTime": "2026-03-09T14:25:53.246073768Z",
+      "fPort": 17
+    },
+    "output": {
+      "data": {
+        "message_name": "sts_measurement",
+        "message_version": 0,
+        "sts_ambient_temperature": 24.5,
+        "sts_condensate_temperature": 158,
+        "sts_spl_db": 55,
+        "sts_status": "steam_on_condensate_side",
+        "timestamp": "2026-03-09T14:25:00.000Z"
+      }
+    }
+  },
+  {
     "description": "Steam Trap Calibration Values",
     "type": "uplink",
     "input": {
@@ -1311,6 +1391,25 @@
         "sts_calibration_temperature_difference_threshold_blocked": 10,
         "sts_calibration_f_min": 25,
         "sts_calibration_f_max": 65
+      }
+    }
+  },
+  {
+    "description": "Steam Trap Calibration Values - custom thresholds",
+    "type": "uplink",
+    "input": {
+      "bytes": "b051b00f2940",
+      "recvTime": "2026-03-09T14:25:53.246073768Z",
+      "fPort": 17
+    },
+    "output": {
+      "data": {
+        "message_name": "sts_calibration_values",
+        "message_version": 0,
+        "sts_calibration_f_max": 80,
+        "sts_calibration_f_min": 20,
+        "sts_calibration_spl_db_leaking_threshold": 45.5,
+        "sts_calibration_temperature_difference_threshold_blocked": 15
       }
     }
   },
