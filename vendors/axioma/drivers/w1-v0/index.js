@@ -149,9 +149,9 @@ function extractPoints(input) {
     let result = {};
     let elements = input.message.volumes;
     if (typeof elements !== "undefined") {
-        result.volume = [];
+        result.volume = { unitId: "l", records: [] };
         elements.forEach(element => {
-            result.volume.push({
+            result.volume.records.push({
                 eventTime: element.time,
                 value: element.volume
             })
