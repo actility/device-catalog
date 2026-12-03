@@ -26,7 +26,8 @@
         "HW_version": "0x11223344",
         "FW_version": "0xaabbccdd"
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Configuration Update Request - Schedule - Transmitter Status - v0",
@@ -195,7 +196,8 @@
         "fragmented_uplink_fragment_size": 32,
         "fragmented_uplink_crc": 123456789
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Fragmented Uplink Data v0",
@@ -277,7 +279,8 @@
           31
         ]
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Fragmented Uplink Stop v0",
@@ -309,7 +312,8 @@
         "type": "transmitter",
         "status": "success"
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Factory Reset Answer",
@@ -324,7 +328,8 @@
         "message_name": "factory_reset_answer",
         "message_version": 0
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Transmitter Battery Reset Answer",
@@ -339,7 +344,8 @@
         "message_name": "transmitter_battery_reset_answer",
         "message_version": 0
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Transmitter Battery v0",
@@ -357,6 +363,27 @@
         "sensor_charge_used": 3506,
         "transmitter_average_temperature": 19.515625,
         "battery_level": 239
+      }
+    },
+    "points": {
+      "temperature:3": {
+        "unitId": "Cel",
+        "record": 19.515625,
+        "nature": "Transmitter battery average"
+      },
+      "charge:1": {
+        "unitId": "mAh",
+        "record": 1038,
+        "nature": "Transmitter used"
+      },
+      "charge:2": {
+        "unitId": "mAh",
+        "record": 3506,
+        "nature": "Sensor used"
+      },
+      "batteryLevel": {
+        "unitId": "%",
+        "record": 94.09
       }
     }
   },
@@ -377,6 +404,27 @@
         "transmitter_average_temperature": 19.515625,
         "battery_level": 239,
         "battery_voltage": 0.007808685302734375
+      }
+    },
+    "points": {
+      "temperature:3": {
+        "unitId": "Cel",
+        "record": 19.515625,
+        "nature": "Transmitter battery average"
+      },
+      "charge:1": {
+        "unitId": "mAh",
+        "record": 1038,
+        "nature": "Transmitter used"
+      },
+      "charge:2": {
+        "unitId": "mAh",
+        "record": 3506,
+        "nature": "Sensor used"
+      },
+      "batteryLevel": {
+        "unitId": "%",
+        "record": 94.09
       }
     }
   },
@@ -1043,7 +1091,8 @@
         "transmitter_status_number_of_slots": 1,
         "transmitter_status_slot_0_available": false
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Machine Fault Indicator V0",
@@ -1080,7 +1129,8 @@
         "x_common_fault_harmonic_amplitude_8": 0,
         "x_common_fault_harmonic_amplitude_9": 0.003958907781862745
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Schedule Update Answer v0 - vb_measurement",
@@ -1103,7 +1153,8 @@
         "vb_measurement_slot_4_available": true,
         "vb_measurement_slot_5_available": false
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Transmitter Boot",
@@ -1119,7 +1170,8 @@
         "message_version": 0,
         "transmitter_reboot_reason": "configuration_update"
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Transmitter Deactivated",
@@ -1135,7 +1187,8 @@
         "message_version": 0,
         "deactivation_reason": "user_triggered"
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Alert",
@@ -1164,7 +1217,8 @@
         "spectrum_alert_3": false,
         "spectrum_alert_4": false
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Sensor Boot",
@@ -1180,7 +1234,8 @@
         "message_version": 0,
         "sensor_reboot_reason": "power_brown_out"
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Statistics",
@@ -1199,7 +1254,8 @@
         "x_rms_velocity_avg": 0,
         "x_rms_velocity_max_timestamp": "2023-07-31T11:30:00.000Z"
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Time Waveform - Z",
@@ -1222,7 +1278,8 @@
           -19.1875
         ]
       }
-    }
+    },
+    "points": null
   },
   {
     "description": "Transmitter Status - v1",
@@ -1250,6 +1307,17 @@
         "protocol_major": 4,
         "protocol_minor": 1
       }
+    },
+    "points": {
+      "temperature:2": {
+        "unitId": "Cel",
+        "record": 0,
+        "nature": "Transmitter"
+      },
+      "rssi": {
+        "unitId": "dBm",
+        "record": -88
+      }
     }
   },
   {
@@ -1276,6 +1344,17 @@
         "bist_time_synchronized": true,
         "bist_passed": true
       }
+    },
+    "points": {
+      "temperature:2": {
+        "unitId": "Cel",
+        "record": 0,
+        "nature": "Transmitter"
+      },
+      "rssi": {
+        "unitId": "dBm",
+        "record": -88
+      }
     }
   },
   {
@@ -1295,6 +1374,28 @@
         "0_x_rms_velocity": 0.1241455078125,
         "0_y_rms_velocity": 0.06640625,
         "0_z_rms_velocity": 0.10174560546875
+      }
+    },
+    "points": {
+      "velocity:1": {
+        "unitId": "mm/s",
+        "record": 0.1241455078125,
+        "nature": "RMS (X axis)"
+      },
+      "velocity:2": {
+        "unitId": "mm/s",
+        "record": 0.06640625,
+        "nature": "RMS (Y axis)"
+      },
+      "velocity:3": {
+        "unitId": "mm/s",
+        "record": 0.10174560546875,
+        "nature": "RMS (Z axis)"
+      },
+      "temperature:1": {
+        "unitId": "Cel",
+        "record": 20,
+        "nature": "Sensor"
       }
     }
   },
@@ -1316,6 +1417,18 @@
         "0_x_rms_envelope": 0.01322174072265625,
         "0_x_rms_velocity": 0.33447265625
       }
+    },
+    "points": {
+      "velocity:1": {
+        "unitId": "mm/s",
+        "record": 0.33447265625,
+        "nature": "RMS (X axis)"
+      },
+      "temperature:1": {
+        "unitId": "Cel",
+        "record": -12,
+        "nature": "Sensor"
+      }
     }
   },
   {
@@ -1336,6 +1449,28 @@
         "x_rms_acceleration": 0.01322174072265625,
         "x_rms_velocity": 0.33447265625
       }
+    },
+    "points": {
+      "acceleration:1": {
+        "unitId": "m/s2",
+        "record": 0.035675048828125,
+        "nature": "Peak (X axis)"
+      },
+      "acceleration:4": {
+        "unitId": "m/s2",
+        "record": 0.01322174072265625,
+        "nature": "RMS (X axis)"
+      },
+      "velocity:1": {
+        "unitId": "mm/s",
+        "record": 0.33447265625,
+        "nature": "RMS (X axis)"
+      },
+      "temperature:1": {
+        "unitId": "Cel",
+        "record": -12,
+        "nature": "Sensor"
+      }
     }
   },
   {
@@ -1355,6 +1490,28 @@
         "0_x_peak_acceleration": 0.035675048828125,
         "0_x_rms_acceleration": 0.01322174072265625,
         "0_x_rms_velocity": 0.33447265625
+      }
+    },
+    "points": {
+      "acceleration:1": {
+        "unitId": "m/s2",
+        "record": 0.035675048828125,
+        "nature": "Peak (X axis)"
+      },
+      "acceleration:4": {
+        "unitId": "m/s2",
+        "record": 0.01322174072265625,
+        "nature": "RMS (X axis)"
+      },
+      "velocity:1": {
+        "unitId": "mm/s",
+        "record": 0.33447265625,
+        "nature": "RMS (X axis)"
+      },
+      "temperature:1": {
+        "unitId": "Cel",
+        "record": -12,
+        "nature": "Sensor"
       }
     }
   },
@@ -1444,6 +1601,28 @@
           58183.125,
           58183.125
         ]
+      }
+    },
+    "points": {
+      "velocity:1": {
+        "unitId": "mm/s",
+        "record": 0,
+        "nature": "RMS (X axis)"
+      },
+      "acceleration:4": {
+        "unitId": "m/s2",
+        "record": 0,
+        "nature": "RMS (X axis)"
+      },
+      "acceleration:1": {
+        "unitId": "m/s2",
+        "record": 0,
+        "nature": "Peak (X axis)"
+      },
+      "temperature:1": {
+        "unitId": "Cel",
+        "record": 25,
+        "nature": "Sensor"
       }
     }
   },
@@ -1535,6 +1714,28 @@
         "x_rms_acceleration": 0,
         "x_peak_acceleration": 0,
         "x_rpm": 0
+      }
+    },
+    "points": {
+      "velocity:1": {
+        "unitId": "mm/s",
+        "record": 0,
+        "nature": "RMS (X axis)"
+      },
+      "acceleration:4": {
+        "unitId": "m/s2",
+        "record": 0,
+        "nature": "RMS (X axis)"
+      },
+      "acceleration:1": {
+        "unitId": "m/s2",
+        "record": 0,
+        "nature": "Peak (X axis)"
+      },
+      "temperature:1": {
+        "unitId": "Cel",
+        "record": 25,
+        "nature": "Sensor"
       }
     }
   }
