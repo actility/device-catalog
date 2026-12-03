@@ -1,7 +1,7 @@
 # Commercial name of the model
-name: NEON Temperature Transmitter v5 (DS-TT-02-00)
+name: NEON Temperature Transmitter v5
 # Functional description of the product. Maximum 500 characters.
-description: "The NEON Temperature Transmitter provides insight on extreme temperatures and can send alerts if set triggers are reached. This folder contains the latest product documentation, please note that documents may be updated regularly."
+description: "The NEON Temperature Transmitter provides insight on extreme temperatures and can send alerts if set triggers are reached."
 # Logo of the device
 logo: twtg-tt.png
 # Product name & Version
@@ -43,7 +43,7 @@ protocolId: twtg:neon-tt:5
 # exposed through the BACnet and Modbus gateways. Checked: true requires that mapping.
 supportedBACnetModbus: false
 # DataSheet URL (optional)
-specificationURL: https://github.com/TWTG-R-D-B-V/neon-product-documentation/blob/main/TT/6015_P20-002_Data-Sheet-NEON-Temperature-Transmitter_C.pdf
+specificationURL: https://github.com/TWTG-R-D-B-V/neon-product-documentation/tree/main/TT
 # User Guide URL (optional)
 userGuideURL: https://github.com/TWTG-R-D-B-V/neon-product-documentation/tree/main/TT/Installation%20%26%20Use
 # Available sensors following Actility ontology: https://github.com/actility/thingpark-iot-flow-js-driver/blob/master/UNITS.md
@@ -52,8 +52,41 @@ sensors:
 # A list of examples description that are compatible with this model
 examples:
   twtg:neon-tt:5:
-    - "TT v5 dev_version_ans uplink"
-    - "TT v5 dev_version_req downlink encode"
+    - "DevVersionReq"
+    - "DevVersionAns"
+    - "Configuration Update Request - Schedule - Transmitter Status - v0"
+    - "Configuration Update Request - Schedule - Transmitter Battery - v0"
+    - "Configuration Update Request - Schedule - Transmitter Battery - v1"
+    - "Configuration Update Request - Transmitter"
+    - "Factory Reset Request"
+    - "Past Measurement Request"
+    - "Transmitter Battery Reset Request"
+    - "Fragmented Uplink Start v0"
+    - "Fragmented Uplink Data v0"
+    - "Fragmented Uplink Stop v0"
+    - "Configuration Update Answer - Transmitter"
+    - "Factory Reset Answer"
+    - "Transmitter Battery Reset Answer"
+    - "Transmitter Battery v0"
+    - "Transmitter Battery v1"
+    - "Configuration Update Request - TT Alert"
+    - "Configuration Update Request - Schedule - TT Measurement"
+    - "Configuration Update Request - Schedule - TT Statistics"
+    - "Configuration Update Request - TT Sensor Config"
+    - "Configuration Update Request - Schedule - Transmitter Status - v1"
+    - "Transmitter Boot"
+    - "Transmitter Deactivated"
+    - "Transmitter Status - v1"
+    - "Transmitter Status - v0"
+    - "Alert"
+    - "Measurement - Ambient"
+    - "Measurement - Temperature 1"
+    - "Measurement - Temperature 2"
+    - "Measurement - Temperature Delta"
+    - "Measurement - Temperature 2 - Zero"
+    - "Measurement - Temperature Delta - Negative"
+    - "Measurement - Temperature Delta - Hardware Error"
+    - "Statistics"
 LoRaWANRelay:
   canOperateAsARelay: false
   defaultRelayActivation: false

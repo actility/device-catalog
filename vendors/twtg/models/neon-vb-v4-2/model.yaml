@@ -1,0 +1,158 @@
+# Commercial name of the model
+name: NEON Vibration Sensor v4.2
+# Functional description of the product. Maximum 500 characters.
+description: "The NEON Vibration Sensor provides insight on vibrations (acceleration and velocity) of industrial equipment. Triggers can be set, based on which the sensors can send alerts."
+# Logo of the device
+logo: twtg-vb.png
+# ID(s) of the profile that defines the LoRaWAN characteristics of this model.
+# id: as defined under /profiles.
+# lorawanDeviceProfileID: as defined by LoRa Alliance in https://read.uberflip.com/i/1507778-lora-alliance-vendor-id-apr2026/.
+# The lorawanDeviceProfileID consists of 8 upper-case hexadecimal characters, 4 characters for VendorID + 4 characters for VendorProfileID. Please consider using single (') or double (") quotation.
+deviceProfileIds:
+    - id: twtg_RFGroup1_1.0.4_RP2-1.0.3_classA
+    - id: twtg_RFGroup2_1.0.4_RP2-1.0.3_classA
+    - id: twtg_RFGroup3_1.0.4_RP2-1.0.3_classA
+    - id: twtg_RFGroup4_1.0.4_RP2-1.0.3_classA
+
+# You may optionally customize any of the following settings to override the generic value set in LoRaWAN device profiles associated with your model. Leave empty if you want to keep the Device Profile settings.
+# Maximum device TX Conducted output power in dBm.
+maxTxPower:
+# Minimum device TX Conducted output power in dBm.
+minTxPower:
+# Maximum device TX Radiated output power in dBm.
+maxTxEIRP:
+# Minimum device TX Radiated output power in dBm.
+minTxEIRP:
+# Typical mobility profile of the device. Possible values are 'near_static' (also valid for static devices), 'walking_speed', 'vehicular_speed'
+# or 'random' (not known, changes over time).
+motionIndicator: NEAR_STATIC
+
+# Is your device certified by the LoRa Alliance? Possible values: true, false.
+LoRaWANCertified: false
+# Always mandatory: `<vendorId>:<modelName>:<modelVersion>` (You should have only one per model)
+# Format: `<8 characters max>:<16 characters max>:<digits only>`
+# Be careful: Once you chose a model, it cannot be changed later
+modelId: twtg:neon-vb-v4-2:1
+# <vendorId>:<protocolName>:<protocolVersion> Needed for linking the model with a specific driver -> must be the same one used in driver.yaml in the corresponding model (You might have several ones)
+# Format: `<8 characters max>:<16 characters max>:<digits only>`
+# Be careful: Once you chose a protocolId, it cannot be changed later
+protocolId:
+  - twtg:neon-vb-v4-2:1
+# Informative, maintained by Netmore: true when the driver of the first protocolId above ships a
+# BACnet/Modbus mapping (mapping.json, in Netmore's private catalog), so that the device can be
+# exposed through the BACnet and Modbus gateways. Checked: true requires that mapping.
+supportedBACnetModbus: false
+# DataSheet URL (optional)
+specificationURL: https://github.com/TWTG-R-D-B-V/neon-product-documentation/tree/main/VB
+# User Guide URL (optional)
+userGuideURL: https://github.com/TWTG-R-D-B-V/neon-product-documentation/tree/main/VB/Installation%20%26%20Use
+# Informative, maintained by Netmore: the points that the private extractPoints of the driver of the first
+# protocolId above emits for this model, as <sensor>:<unitId> (ontology: https://github.com/actility/device-catalog/blob/main/template/sample-vendor/drivers/ONTOLOGY.md).
+# Leave it empty in a contribution: it is checked against the extractPoints output and a sensor that
+# is never emitted is removed.
+sensors:
+# Driver examples
+# A list of examples description that are compatible with this model
+examples:
+  twtg:neon-vb-v4-2:1:
+    - "DevVersionReq"
+    - "DevVersionAns"
+    - "Configuration Read Request v0 - read every configuration"
+    - "Configuration Read Request v0 - read every configuration, answer within 10 minutes"
+    - "Configuration Update Request - Schedule - Transmitter Status - v0"
+    - "Configuration Update Request - Schedule - Transmitter Battery - v0"
+    - "Configuration Update Request - Schedule - Transmitter Battery - v1"
+    - "Configuration Update Request - Transmitter"
+    - "Factory Reset Request"
+    - "Past Measurement Request"
+    - "Transmitter Battery Reset Request"
+    - "Transmitter Battery Reset Request V1, keep retained battery data"
+    - "Transmitter Battery Reset Request V1, clear retained battery data"
+    - "Fragmented Uplink Start v0"
+    - "Fragmented Uplink Data v0"
+    - "Fragmented Uplink Stop v0"
+    - "Configuration Read Answer - Transmitter"
+    - "Configuration Read Answer - Configuration Update - Schedule with a period"
+    - "Configuration Read Answer - Configuration Update - Schedule with a cron that selects no minute"
+    - "Configuration Read Answer - Schedule Update with a cron"
+    - "Configuration Read Answer - Schedule Update v1 with a period that starts at a given moment"
+    - "Configuration Update Answer - Transmitter"
+    - "Factory Reset Answer"
+    - "Transmitter Battery Reset Answer"
+    - "Transmitter Battery v0"
+    - "Transmitter Battery v1"
+    - "Configuration Update Request - VB Alert V0"
+    - "Configuration Update Request - VB Alert V1"
+    - "Configuration Update Request - VB Alert V2"
+    - "Configuration Update Request - VB Asset"
+    - "Configuration Update Request - Schedule - VB Measurement for all axes"
+    - "Configuration Update Request - Schedule - VB Machine Fault Indicator for all axes"
+    - "Configuration Update Request - Schedule - VB acceleration spectrum for Z axis"
+    - "Configuration Update Request - Schedule - VB Statistics for X RMS Velocity"
+    - "Configuration Update Request - Schedule - VB Statistics for Y RMS Acceleration"
+    - "Configuration Update Request - Schedule - VB Statistics for Z Peak Acceleration"
+    - "Configuration Update Request - Schedule - VB Statistics for Temperature"
+    - "Configuration Update Request - VB Spectrum Alert"
+    - "Configuration Update Request - VB Asset - Decode"
+    - "Schedule Update Request - VB Measurement for all axes - Decode"
+    - "Dev Version Request, which the codec encodes but decodes for no device"
+    - "Configuration Update Request - VB Asset with a trailing byte the message does not hold"
+    - "Schedule Update Request v1 - a period that starts at a given moment"
+    - "Schedule Update Request - VB Measurement for all axes"
+    - "Schedule Update Request - VB Measurement for all axes, starting at a given moment"
+    - "Schedule Update Request - VB Measurement, the longest period the field holds"
+    - "Schedule Update Request - VB Measurement, a period the 20 bit field cannot hold"
+    - "Schedule Update Request - VB Measurement V2 for all axes"
+    - "Schedule Update Request - VB Measurement Envelope V1 for all axes"
+    - "Schedule Update Request VB Machine Fault Indicator for all axes"
+    - "Schedule Update Request VB Machine Fault Indicator V2 for all axes with spectrum compression"
+    - "Schedule Update Request VB acceleration spectrum for Z axis"
+    - "Schedule Update Request VB acceleration spectrum v2 for Z axis no compression"
+    - "Schedule Update Request VB acceleration spectrum v2 for Z axis rle compression"
+    - "Schedule Update Request VB triaxial measurement rms velocity"
+    - "Schedule Update Request VB triaxial measurement v1 kurtosis and crest factor"
+    - "Schedule Update Request All Statistics V0"
+    - "Schedule Update Request All Statistics V1"
+    - "Schedule Update Request VB time waveform v0 for Z axis with the v0 maximum of 8192 samples"
+    - "Schedule Update Request VB time waveform v1 for Z axis with the v1 maximum of 16384 samples"
+    - "Schedule Update Request VB time waveform v0 for X axis, 4096 samples at 10-1000 Hz once a day"
+    - "Schedule Update Request VB time waveform v1 for Y axis, 8192 samples at 10-2000 Hz when the peak acceleration is above 2.5 g"
+    - "Schedule Update Answer v0 - transmitter_status"
+    - "Configuration Read Answer - VB Asset"
+    - "Machine Fault Indicator V0"
+    - "Machine Fault Indicator V0 - four harmonics, no valid time"
+    - "Machine Fault Indicator V0 - one harmonic"
+    - "Schedule Update Answer v0 - vb_measurement"
+    - "Transmitter Boot"
+    - "Transmitter Deactivated"
+    - "Alert"
+    - "Sensor Boot"
+    - "Statistics"
+    - "Statistics v1"
+    - "Statistics x_crest_factor"
+    - "Statistics z_kurtosis"
+    - "Time Waveform - X, 48 samples of a 5-1000 Hz schedule in slot 1"
+    - "Transmitter Status - v1"
+    - "Transmitter Status - v0"
+    - "Triaxial Measurement rms_velocity"
+    - "Triaxial Measurement rms_velocity v1"
+    - "Triaxial Measurement crest_factor"
+    - "Triaxial Measurement kurtosis"
+    - "Measurement Envelope - X"
+    - "Measurement V0 - X"
+    - "Measurement V1 - X"
+    - "Spectrum V0 - X Acceleration"
+    - "Spectrum v1 - X Acceleration"
+    - "Spectrum v2 - X Acceleration"
+    - "Spectrum v2 - X Acceleration, not compressed, 1 frequency"
+    - "Spectrum v2 - X Acceleration, not compressed, multiple frequencies, magnitude scaling 0.5"
+    - "Spectrum v2 - X Acceleration, compressed, multiple zeros, magnitude scaling 0.5"
+    - "Spectrum v2 - X Acceleration, compressed, single counter, magnitude scaling 0.5"
+    - "Spectrum v2 - X Acceleration, compressed, single counter plus zero flagged, magnitude scaling 0.5"
+    - "Spectrum v2 - X Acceleration, compressed, multiple zeros, zero magnitudes"
+    - "Spectrum v2 - X Acceleration, compressed, noise block with six kept peaks, downsample step 7"
+    - "Spectrum v2 - X Acceleration, compressed, noise block where the downsample step does not divide the spectrum length"
+    - "Spectrum v2 - X Acceleration, compressed, noise block with the whole spectrum below the threshold"
+LoRaWANRelay:
+  canOperateAsARelay: false
+  defaultRelayActivation: false
