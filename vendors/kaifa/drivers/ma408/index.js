@@ -1,19 +1,17 @@
 /*
- * KAIFA LoRaWAN water meter codec.
+ * KAIFA MA408 ultrasonic water meter codec.
  *
  * Application protocol: OMS / EN13757-3 / EN13757-4 over LoRaWAN.
  * Uplink FPorts:
- *   - 0x10..0x1F / 0x20..0x2F: OMS compact / format / full frames (class A/B uses high nibble 0x1,
- *     class C uses 0x2; the function code is in the low nibble).
- *       low nibble 0x4 = SND_NR push data, 0x8 = RSP_UD response, 0x0 = ACK, 0x6 = SND_IR install.
  *   - 0x70 (112): 24-hour hourly profile (compact time base + base volume + up to 24 net deltas).
  *   - 0x1C (28):  24-hour hourly profile with a 3-hour block index (alternate hourly format).
- *   - 0x14 (20):  OMS format/compact pushes (15-minute profile, alarm, button, upgrade report).
+ *   - 0x14 (20):  OMS frames with the full header (15-minute profile, alarm, button, upgrade report,
+ *                 meter responses). Any other FPort is rejected.
+ * Downlinks are OMS long-header frames (CI 0x5B) sent on FPort 0x14.
  *
  * Only the Node.js Buffer API and standard builtins are used (no external module).
  */
 
-var FPROT_FUNCODE_MASK = 0x0F;
 var FPORT_HOURLY = 0x70;
 var FPORT_HOURLY_3H = 0x1C;
 var FPORT_OMS_SHORT_HEADER = 0x14;
@@ -100,6 +98,11 @@ function readSignedByte(value) {
     return value >= 0x80 ? value - 0x100 : value;
 }
 
+/* True when value is an integer number between 0 and max (inclusive). */
+function isUInt(value, max) {
+    return typeof value === "number" && Math.floor(value) === value && value >= 0 && value <= max;
+}
+
 /* Decode an OMS Type F / CP32 timestamp. */
 function decodeCp32(raw, offset) {
     var b0 = raw[offset];
@@ -166,7 +169,6 @@ function decodeHourlyProfile(content, blockMinutes, result) {
     var baseVolumeLiters = readUInt32LE(content, 1);
 
     var deltas = [];
-    var minutes = [];
     var index = 5;
     while (index < content.length && deltas.length < 24) {
         var value = content[index] & 0xFF;
@@ -190,7 +192,6 @@ function decodeHourlyProfile(content, blockMinutes, result) {
             index += 1;
         }
         deltas.push(delta);
-        minutes.push(delta < 0 ? -delta : delta);
     }
 
     var data = {
@@ -479,12 +480,12 @@ function buildClearAlarmCommand(data, result) {
 }
 
 function buildSetHourlyPushCommand(data, result) {
-    if (data.pushIntervalMinutes === undefined || data.pushIntervalMinutes < 0 || data.pushIntervalMinutes > 0xFFFF) {
-        result.errors.push("Invalid downlink: pushIntervalMinutes must be between 0 and 65535");
+    if (!isUInt(data.pushIntervalMinutes, 0xFFFF)) {
+        result.errors.push("Invalid downlink: pushIntervalMinutes must be an integer between 0 and 65535");
         return null;
     }
-    if (data.frozenDataCount === undefined || data.frozenDataCount < 0 || data.frozenDataCount > 255) {
-        result.errors.push("Invalid downlink: frozenDataCount must be between 0 and 255");
+    if (!isUInt(data.frozenDataCount, 255)) {
+        result.errors.push("Invalid downlink: frozenDataCount must be an integer between 0 and 255");
         return null;
     }
     var content = [0x0D, 0xFF, 0x81, 0x6D, 0x03];
@@ -494,12 +495,12 @@ function buildSetHourlyPushCommand(data, result) {
 }
 
 function buildSet15MinProfileCommand(data, result) {
-    if (data.captureStartTime === undefined || data.captureStartTime < 0 || data.captureStartTime > 255) {
-        result.errors.push("Invalid downlink: captureStartTime must be between 0 and 255");
+    if (!isUInt(data.captureStartTime, 255)) {
+        result.errors.push("Invalid downlink: captureStartTime must be an integer between 0 and 255");
         return null;
     }
-    if (data.captureDuration === undefined || data.captureDuration < 0 || data.captureDuration > 255) {
-        result.errors.push("Invalid downlink: captureDuration must be between 0 and 255");
+    if (!isUInt(data.captureDuration, 255)) {
+        result.errors.push("Invalid downlink: captureDuration must be an integer between 0 and 255");
         return null;
     }
     var content = [0x0D, 0xFF, 0x82, 0x6D, 0x02, data.captureStartTime & 0xFF, data.captureDuration & 0xFF];
@@ -507,15 +508,15 @@ function buildSet15MinProfileCommand(data, result) {
 }
 
 function buildSetOverFlowAlarmCommand(data, result) {
-    if (data.overflowThresholdLiters === undefined || data.overflowThresholdLiters < 0 || data.overflowThresholdLiters > 0xFFFFFFFF) {
+    if (!isUInt(data.overflowThresholdLiters, 0xFFFFFFFF)) {
         result.errors.push("Invalid downlink: overflowThresholdLiters is out of range");
         return null;
     }
-    if (data.overflowStartMinutes === undefined || data.overflowStartMinutes < 0 || data.overflowStartMinutes > 0xFFFF) {
+    if (!isUInt(data.overflowStartMinutes, 0xFFFF)) {
         result.errors.push("Invalid downlink: overflowStartMinutes is out of range");
         return null;
     }
-    if (data.overflowRestoreMinutes === undefined || data.overflowRestoreMinutes < 0 || data.overflowRestoreMinutes > 0xFFFF) {
+    if (!isUInt(data.overflowRestoreMinutes, 0xFFFF)) {
         result.errors.push("Invalid downlink: overflowRestoreMinutes is out of range");
         return null;
     }
@@ -551,20 +552,20 @@ function buildRead15MinReverseCommand() {
 }
 
 function buildSetMbusPushCommand(data, result) {
-    if (data.sendingIntervalSeconds === undefined || data.sendingIntervalSeconds < 0 || data.sendingIntervalSeconds > 0xFFFF) {
+    if (!isUInt(data.sendingIntervalSeconds, 0xFFFF)) {
         result.errors.push("Invalid downlink: sendingIntervalSeconds is out of range");
         return null;
     }
-    if (data.dayEnableMask === undefined || data.dayEnableMask < 0 || data.dayEnableMask > 0xFF) {
-        result.errors.push("Invalid downlink: dayEnableMask must be between 0 and 255");
+    if (!isUInt(data.dayEnableMask, 0xFF)) {
+        result.errors.push("Invalid downlink: dayEnableMask must be an integer between 0 and 255");
         return null;
     }
-    if (data.pushStartHour === undefined || data.pushStartHour < 0 || data.pushStartHour > 23) {
-        result.errors.push("Invalid downlink: pushStartHour must be between 0 and 23");
+    if (!isUInt(data.pushStartHour, 23)) {
+        result.errors.push("Invalid downlink: pushStartHour must be an integer between 0 and 23");
         return null;
     }
-    if (data.pushEndHour === undefined || data.pushEndHour < 0 || data.pushEndHour > 23) {
-        result.errors.push("Invalid downlink: pushEndHour must be between 0 and 23");
+    if (!isUInt(data.pushEndHour, 23)) {
+        result.errors.push("Invalid downlink: pushEndHour must be an integer between 0 and 23");
         return null;
     }
     var content = [0x0D, 0xFF, 0x10, 0x05];
@@ -576,7 +577,7 @@ function buildSetMbusPushCommand(data, result) {
 }
 
 function buildConfigurePushFilterCommand(data, result) {
-    if (data.pushFilter === undefined || data.pushFilter < 0 || data.pushFilter > 0xFFFFFFFF) {
+    if (!isUInt(data.pushFilter, 0xFFFFFFFF)) {
         result.errors.push("Invalid downlink: pushFilter must be a 32-bit unsigned integer");
         return null;
     }
@@ -703,7 +704,7 @@ function decodeDownlink(input) {
         ci: "0x" + ("0" + ci.toString(16)).slice(-2)
     };
     if (ci === CI_DOWNLINK_LONG_HEADER) {
-        if (raw.length < 12) {
+        if (raw.length < 13) {
             result.errors.push("Invalid downlink payload: truncated long header");
             delete result.data;
             return result;
