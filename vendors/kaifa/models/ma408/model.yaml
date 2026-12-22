@@ -1,9 +1,15 @@
 # Commercial name of the model
-name: KAIFA LoRaWAN Water Meter
+name: MA408 Ultrasonic Water Meter
 # Functional description of the product. Maximum 500 characters.
-description: KAIFA LoRaWAN water meter using LoRaWAN Class A (EU868) and the OMS / EN13757 M-Bus application protocol (compact and format frames), with hourly profile, 15-minute profile, alarm and button pushes.
+description: Ultrasonic water meter for cold potable water using LoRaWAN Class A (EU868) and the OMS / EN13757 application protocol (compact and format frames), with bidirectional volume, hourly profile, 15-minute profile, alarm and button pushes, and battery status.
 # Logo of the device
-logo: kaifa-water-meter.png
+logo: ma408.png
+# Product name & version of the device.
+# version: version of the product, used to tell apart the models that share the same name.
+# name: optional, only used as productName in the ThingPark device profile (not displayed). 16 characters maximum and no dot, otherwise ThingPark refuses the device profile.
+product:
+  version: '1.2'
+  name: KAIFA/MA408
 # ID(s) of the profile that defines the LoRaWAN characteristics of this model.
 # id: as defined under /profiles.
 deviceProfileIds:
@@ -23,32 +29,33 @@ minTxEIRP:
 motionIndicator:
 
 # Is your device certified by the LoRa Alliance? Possible values: true, false.
-LoRaWANCertified:
+LoRaWANCertified: true
 # Always mandatory: `<vendorId>:<modelName>:<modelVersion>` (You should have only one per model)
 # Format: `<8 characters max>:<16 characters max>:<digits only>`
 # Be careful: Once you chose a model, it cannot be changed later
-modelId: kaifa:kaifa-water-meter:1
+modelId: kaifa:ma408:1
 # <vendorId>:<protocolName>:<protocolVersion> Needed for linking the model with a specific driver -> must be the same one used in driver.yaml in the corresponding model (You might have several ones)
+# Format: `<8 characters max>:<16 characters max>:<digits only>`
 # Be careful: Once you chose a protocolId, it cannot be changed later
 protocolId:
-  - kaifa:kaifa-water-meter:1
+  - kaifa:ma408:1
 # Informative, maintained by Netmore: true when the driver of the first protocolId above ships a
 # BACnet/Modbus mapping (mapping.json, in Netmore's private catalog), so that the device can be
 # exposed through the BACnet and Modbus gateways. Checked: true requires that mapping.
 supportedBACnetModbus: false
 # DataSheet URL (optional)
-specificationURL:
+specificationURL: https://www.kaifametering.com/en/solution_product_detail.html?id=10099
 # User Guide URL (optional)
 userGuideURL:
-# <sensor>:<unitId> Available sensors following Actility ontology: https://github.com/actility/device-catalog/blob/main/template/sample-vendor/drivers/ONTOLOGY.md
+# Informative, maintained by Netmore: the points that the private extractPoints of the driver of the first
+# protocolId above emits for this model, as <sensor>:<unitId> (ontology: https://github.com/actility/device-catalog/blob/main/template/sample-vendor/drivers/ONTOLOGY.md).
+# Leave it empty in a contribution: it is checked against the extractPoints output and a sensor that
+# is never emitted is removed.
 sensors:
-  - volume:m3
-  - batteryVoltage:V
-  - status:state
 # Driver examples
 # A list of examples description that are compatible with this model
 examples:
-  kaifa:kaifa-water-meter:1:
+  kaifa:ma408:1:
     - uplink 24-hour hourly profile with mixed deltas
     - uplink 24-hour hourly profile with daily freeze at midnight
     - uplink 15-minute forward profile
@@ -70,12 +77,14 @@ examples:
     - encode downlink set M-Bus push parameters
     - encode downlink configure push filter
     - encode downlink read daily profile by time range
-    - fail encode downlink when alarm bitmask exceeds 32 bits
+    - fail encode downlink when push filter exceeds 32 bits
+    - fail encode downlink with non numeric push interval
     - fail encode downlink with unknown command
     - decode downlink clear alarm
     - decode downlink set hourly push parameters
     - decode downlink set M-Bus push parameters
     - decode downlink with unrecognized command body
+    - fail decode downlink with truncated long header
 
 LoRaWANRelay:
   canOperateAsARelay: false

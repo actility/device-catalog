@@ -549,7 +549,7 @@
       }
     }, 
     "type": "downlink-encode", 
-    "description": "fail encode downlink when alarm bitmask exceeds 32 bits", 
+    "description": "fail encode downlink when push filter exceeds 32 bits", 
     "output": {
       "errors": [
         "Invalid downlink: pushFilter must be a 32-bit unsigned integer"
@@ -671,6 +671,38 @@
         "type": 7, 
         "commandId": 67305985
       }, 
+      "warnings": []
+    }
+  }, 
+  {
+    "input": {
+      "fPort": 20, 
+      "recvTime": "2026-02-02T11:34:00.000Z", 
+      "bytes": "5B01020304CD2C10070000"
+    }, 
+    "type": "downlink-decode", 
+    "description": "fail decode downlink with truncated long header", 
+    "output": {
+      "errors": [
+        "Invalid downlink payload: truncated long header"
+      ], 
+      "warnings": []
+    }
+  }, 
+  {
+    "input": {
+      "data": {
+        "command": "setHourlyPush", 
+        "pushIntervalMinutes": "60", 
+        "frozenDataCount": 12
+      }
+    }, 
+    "type": "downlink-encode", 
+    "description": "fail encode downlink with non numeric push interval", 
+    "output": {
+      "errors": [
+        "Invalid downlink: pushIntervalMinutes must be an integer between 0 and 65535"
+      ], 
       "warnings": []
     }
   }
