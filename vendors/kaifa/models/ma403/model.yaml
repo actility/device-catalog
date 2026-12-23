@@ -1,0 +1,91 @@
+# Commercial name of the model
+name: MA403 IoT Water Meter
+# Functional description of the product. Maximum 500 characters.
+description: Water meter using LoRaWAN Class A (EU868) and the OMS / EN13757 application protocol (compact and format frames), with bidirectional volume, hourly profile, 15-minute profile, alarm and button pushes, and battery status. Variant of the MA408, LoRaWAN certified by similarity.
+# Logo of the device
+logo: ma403.png
+# Product name & version of the device.
+# version: version of the product, used to tell apart the models that share the same name.
+# name: optional, only used as productName in the ThingPark device profile (not displayed). 16 characters maximum and no dot, otherwise ThingPark refuses the device profile.
+product:
+  version: '1.0'
+  name: KAIFA/MA403
+# ID(s) of the profile that defines the LoRaWAN characteristics of this model.
+# id: as defined under /profiles.
+deviceProfileIds:
+  - id: kaifa_RFGroup1_1.0.4a_classA
+
+# You may optionally customize any of the following settings to override the generic value set in LoRaWAN device profiles associated with your model. Leave empty if you want to keep the Device Profile settings.
+# Maximum device TX Conducted output power in dBm.
+maxTxPower:
+# Minimum device TX Conducted output power in dBm.
+minTxPower:
+# Maximum device TX Radiated output power in dBm.
+maxTxEIRP:
+# Minimum device TX Radiated output power in dBm.
+minTxEIRP:
+# Typical mobility profile of the device. Possible values are 'near_static' (also valid for static devices), 'walking_speed', 'vehicular_speed'
+# or 'random' (not known, changes over time).
+motionIndicator:
+
+# Is your device certified by the LoRa Alliance? Possible values: true, false.
+LoRaWANCertified: true
+# Always mandatory: `<vendorId>:<modelName>:<modelVersion>` (You should have only one per model)
+# Format: `<8 characters max>:<16 characters max>:<digits only>`
+# Be careful: Once you chose a model, it cannot be changed later
+modelId: kaifa:ma403:1
+# <vendorId>:<protocolName>:<protocolVersion> Needed for linking the model with a specific driver -> must be the same one used in driver.yaml in the corresponding model (You might have several ones)
+# Format: `<8 characters max>:<16 characters max>:<digits only>`
+# Be careful: Once you chose a protocolId, it cannot be changed later
+protocolId:
+  - kaifa:ma40x:1
+# Informative, maintained by Netmore: true when the driver of the first protocolId above ships a
+# BACnet/Modbus mapping (mapping.json, in Netmore's private catalog), so that the device can be
+# exposed through the BACnet and Modbus gateways. Checked: true requires that mapping.
+supportedBACnetModbus: false
+# DataSheet URL (optional)
+specificationURL: https://lora-alliance.org/marketplace/shenzhen-kaifa-technology-co-ltd/ma403/
+# User Guide URL (optional)
+userGuideURL:
+# Informative, maintained by Netmore: the points that the private extractPoints of the driver of the first
+# protocolId above emits for this model, as <sensor>:<unitId> (ontology: https://github.com/actility/device-catalog/blob/main/template/sample-vendor/drivers/ONTOLOGY.md).
+# Leave it empty in a contribution: it is checked against the extractPoints output and a sensor that
+# is never emitted is removed.
+sensors:
+# Driver examples
+# A list of examples description that are compatible with this model
+examples:
+  kaifa:ma40x:1:
+    - uplink 24-hour hourly profile with mixed deltas
+    - uplink 24-hour hourly profile with daily freeze at midnight
+    - uplink 15-minute forward profile
+    - uplink alarm push
+    - uplink press button push
+    - uplink upgrade status report
+    - uplink OMS push frame with unknown format signature
+    - uplink OMS response frame from meter
+    - uplink OMS application error response
+    - fail decode uplink with unsupported FPort
+    - fail decode uplink with truncated frame
+    - encode downlink clear alarm
+    - encode downlink set hourly push parameters
+    - encode downlink set 15-minute profile parameters
+    - encode downlink set over flow alarm parameters
+    - encode downlink read battery status
+    - encode downlink read hourly forward profile
+    - encode downlink read 15-minute forward profile
+    - encode downlink set M-Bus push parameters
+    - encode downlink configure push filter
+    - encode downlink read daily profile by time range
+    - fail encode downlink when push filter exceeds 32 bits
+    - fail encode downlink with non numeric push interval
+    - fail encode downlink with unknown command
+    - decode downlink clear alarm
+    - decode downlink set hourly push parameters
+    - decode downlink set M-Bus push parameters
+    - decode downlink with unrecognized command body
+    - fail decode downlink with truncated long header
+
+LoRaWANRelay:
+  canOperateAsARelay: false
+  defaultRelayActivation: false
