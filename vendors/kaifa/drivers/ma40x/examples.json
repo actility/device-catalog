@@ -1,12 +1,12 @@
 [
   {
+    "description": "uplink 24-hour hourly profile with mixed deltas", 
+    "type": "uplink", 
     "input": {
       "fPort": 112, 
       "recvTime": "2026-02-14T08:00:00.000Z", 
       "bytes": "72F0E901002D78FF5E0100FE060000051240556E5C964B1E0C0819280F32410A"
     }, 
-    "type": "uplink", 
-    "description": "uplink 24-hour hourly profile with mixed deltas", 
     "output": {
       "errors": [], 
       "data": {
@@ -45,16 +45,17 @@
         "baseVolume": 125.424
       }, 
       "warnings": []
-    }
+    }, 
+    "points": null
   }, 
   {
+    "description": "uplink 24-hour hourly profile with daily freeze at midnight", 
+    "type": "uplink", 
     "input": {
       "fPort": 112, 
       "recvTime": "2026-02-08T00:00:00.000Z", 
       "bytes": "41F0E901002D78000000000000000000000000000000000000000000000000"
     }, 
-    "type": "uplink", 
-    "description": "uplink 24-hour hourly profile with daily freeze at midnight", 
     "output": {
       "errors": [], 
       "data": {
@@ -93,16 +94,17 @@
         "baseVolume": 125.424
       }, 
       "warnings": []
-    }
+    }, 
+    "points": null
   }, 
   {
+    "description": "uplink 15-minute forward profile", 
+    "type": "uplink", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-03T06:00:00.000Z", 
       "bytes": "7A01000000890F4652002643321916000010520F00000000000000000000000000000000"
     }, 
-    "type": "uplink", 
-    "description": "uplink 15-minute forward profile", 
     "output": {
       "errors": [], 
       "data": {
@@ -135,16 +137,23 @@
         "frameType": "response"
       }, 
       "warnings": []
+    }, 
+    "points": {
+      "status:8": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Low battery"
+      }
     }
   }, 
   {
+    "description": "uplink alarm push", 
+    "type": "uplink", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T10:12:00.000Z", 
       "bytes": "7A0100000034E914320C2A423256330000976400000246170000061000"
     }, 
-    "type": "uplink", 
-    "description": "uplink alarm push", 
     "output": {
       "errors": [], 
       "data": {
@@ -177,16 +186,72 @@
         "frameType": "response"
       }, 
       "warnings": []
+    }, 
+    "points": {
+      "volume:1": {
+        "unitId": "m3", 
+        "record": 13.142, 
+        "nature": "forward"
+      }, 
+      "volume:2": {
+        "unitId": "m3", 
+        "record": 25.751, 
+        "nature": "reverse"
+      }, 
+      "leak": {
+        "unitId": "state", 
+        "record": false
+      }, 
+      "status:1": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Pipe burst"
+      }, 
+      "status:2": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Flow reversal"
+      }, 
+      "status:3": {
+        "unitId": "state", 
+        "record": true, 
+        "nature": "Overflow"
+      }, 
+      "status:4": {
+        "unitId": "state", 
+        "record": true, 
+        "nature": "Tamper"
+      }, 
+      "status:5": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Soaking"
+      }, 
+      "status:6": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "High temperature"
+      }, 
+      "status:7": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Low temperature"
+      }, 
+      "status:8": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Low battery"
+      }
     }
   }, 
   {
+    "description": "uplink press button push", 
+    "type": "uplink", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "7A0100000023A55038212B423256330000976400000246170000061000BC0D"
     }, 
-    "type": "uplink", 
-    "description": "uplink press button push", 
     "output": {
       "errors": [], 
       "data": {
@@ -220,16 +285,76 @@
         "frameType": "response"
       }, 
       "warnings": []
+    }, 
+    "points": {
+      "volume:1": {
+        "unitId": "m3", 
+        "record": 13.142, 
+        "nature": "forward"
+      }, 
+      "volume:2": {
+        "unitId": "m3", 
+        "record": 25.751, 
+        "nature": "reverse"
+      }, 
+      "batteryVoltage": {
+        "unitId": "V", 
+        "record": 3.516
+      }, 
+      "leak": {
+        "unitId": "state", 
+        "record": false
+      }, 
+      "status:1": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Pipe burst"
+      }, 
+      "status:2": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Flow reversal"
+      }, 
+      "status:3": {
+        "unitId": "state", 
+        "record": true, 
+        "nature": "Overflow"
+      }, 
+      "status:4": {
+        "unitId": "state", 
+        "record": true, 
+        "nature": "Tamper"
+      }, 
+      "status:5": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Soaking"
+      }, 
+      "status:6": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "High temperature"
+      }, 
+      "status:7": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Low temperature"
+      }, 
+      "status:8": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Low battery"
+      }
     }
   }, 
   {
+    "description": "uplink upgrade status report", 
+    "type": "uplink", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "7A0100000087009521073BA343340A00000000010119010210"
     }, 
-    "type": "uplink", 
-    "description": "uplink upgrade status report", 
     "output": {
       "errors": [], 
       "data": {
@@ -252,16 +377,23 @@
         "imageActivationTime": "2026-04-03T03:59:00"
       }, 
       "warnings": []
+    }, 
+    "points": {
+      "status:8": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Low battery"
+      }
     }
   }, 
   {
+    "description": "uplink OMS push frame with unknown format signature", 
+    "type": "uplink", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "7A010000007B0100000000000000"
     }, 
-    "type": "uplink", 
-    "description": "uplink OMS push frame with unknown format signature", 
     "output": {
       "errors": [], 
       "data": {
@@ -278,28 +410,35 @@
           "permanentError": false, 
           "powerLow": false
         }, 
-        "frameType": "response",
+        "frameType": "response", 
         "deltas": [
-            0,
-            0,
-            0,
-            0,
-            0
+          0, 
+          0, 
+          0, 
+          0, 
+          0
         ]
       }, 
       "warnings": [
         "Unknown OMS format signature 0x17b"
       ]
+    }, 
+    "points": {
+      "status:8": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Low battery"
+      }
     }
   }, 
   {
+    "description": "uplink OMS response frame from meter", 
+    "type": "uplink", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "7A01000000"
     }, 
-    "type": "uplink", 
-    "description": "uplink OMS response frame from meter", 
     "output": {
       "errors": [], 
       "data": {
@@ -317,16 +456,23 @@
         "frameType": "response"
       }, 
       "warnings": []
+    }, 
+    "points": {
+      "status:8": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Low battery"
+      }
     }
   }, 
   {
+    "description": "uplink OMS application error response", 
+    "type": "uplink", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "6E05020000"
     }, 
-    "type": "uplink", 
-    "description": "uplink OMS application error response", 
     "output": {
       "errors": [], 
       "data": {
@@ -344,47 +490,56 @@
         "frameType": "meterResponse"
       }, 
       "warnings": []
+    }, 
+    "points": {
+      "status:8": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Low battery"
+      }
     }
   }, 
   {
+    "description": "fail decode uplink with unsupported FPort", 
+    "type": "uplink", 
     "input": {
       "fPort": 7, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "0102"
     }, 
-    "type": "uplink", 
-    "description": "fail decode uplink with unsupported FPort", 
     "output": {
       "errors": [
         "Invalid uplink payload: unsupported FPort '7'"
       ], 
       "warnings": []
-    }
+    }, 
+    "points": null
   }, 
   {
+    "description": "fail decode uplink with truncated frame", 
+    "type": "uplink", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "7A0100"
     }, 
-    "type": "uplink", 
-    "description": "fail decode uplink with truncated frame", 
     "output": {
       "errors": [
         "Invalid OMS frame: payload shorter than 5 bytes"
       ], 
       "warnings": []
-    }
+    }, 
+    "points": null
   }, 
   {
+    "description": "encode downlink clear alarm", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "command": "clearAlarm", 
         "alarmDescriptor": 4294967295
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink clear alarm", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -393,6 +548,8 @@
     }
   }, 
   {
+    "description": "encode downlink set hourly push parameters", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "pushIntervalMinutes": 60, 
@@ -400,8 +557,6 @@
         "command": "setHourlyPush"
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink set hourly push parameters", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -410,6 +565,8 @@
     }
   }, 
   {
+    "description": "encode downlink set 15-minute profile parameters", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "captureStartTime": 1, 
@@ -417,8 +574,6 @@
         "captureDuration": 5
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink set 15-minute profile parameters", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -427,6 +582,8 @@
     }
   }, 
   {
+    "description": "encode downlink set over flow alarm parameters", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "overflowThresholdLiters": 13, 
@@ -435,8 +592,6 @@
         "overflowRestoreMinutes": 50
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink set over flow alarm parameters", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -445,13 +600,13 @@
     }
   }, 
   {
+    "description": "encode downlink read battery status", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "command": "readBatteryStatus"
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink read battery status", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -460,13 +615,13 @@
     }
   }, 
   {
+    "description": "encode downlink read hourly forward profile", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "command": "readHourlyForwardProfile"
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink read hourly forward profile", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -475,13 +630,13 @@
     }
   }, 
   {
+    "description": "encode downlink read 15-minute forward profile", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "command": "read15MinForwardProfile"
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink read 15-minute forward profile", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -490,6 +645,8 @@
     }
   }, 
   {
+    "description": "encode downlink set M-Bus push parameters", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "sendingIntervalSeconds": 60, 
@@ -499,8 +656,6 @@
         "pushStartHour": 8
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink set M-Bus push parameters", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -509,14 +664,14 @@
     }
   }, 
   {
+    "description": "encode downlink configure push filter", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "pushFilter": 1, 
         "command": "configurePushFilter"
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink configure push filter", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -525,6 +680,8 @@
     }
   }, 
   {
+    "description": "encode downlink read daily profile by time range", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "endDatetime": "2026-02-06T00:00:00", 
@@ -532,8 +689,6 @@
         "startDatetime": "2026-02-02T00:00:00"
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "encode downlink read daily profile by time range", 
     "output": {
       "fPort": 20, 
       "errors": [], 
@@ -542,14 +697,14 @@
     }
   }, 
   {
+    "description": "fail encode downlink when push filter exceeds 32 bits", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "pushFilter": 4294967296, 
         "command": "configurePushFilter"
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "fail encode downlink when push filter exceeds 32 bits", 
     "output": {
       "errors": [
         "Invalid downlink: pushFilter must be a 32-bit unsigned integer"
@@ -558,13 +713,13 @@
     }
   }, 
   {
+    "description": "fail encode downlink with unknown command", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "command": "unknownCommand"
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "fail encode downlink with unknown command", 
     "output": {
       "errors": [
         "Invalid downlink: unknown command 'unknownCommand'"
@@ -573,13 +728,13 @@
     }
   }, 
   {
+    "description": "decode downlink clear alarm", 
+    "type": "downlink-decode", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "5B00000000CD2C10070000000044FD9706FFFFFFFF"
     }, 
-    "type": "downlink-decode", 
-    "description": "decode downlink clear alarm", 
     "output": {
       "errors": [], 
       "data": {
@@ -598,13 +753,13 @@
     }
   }, 
   {
+    "description": "decode downlink set hourly push parameters", 
+    "type": "downlink-decode", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "5B01000000CD2C1007000000000DFF816D033C000C"
     }, 
-    "type": "downlink-decode", 
-    "description": "decode downlink set hourly push parameters", 
     "output": {
       "errors": [], 
       "data": {
@@ -624,13 +779,13 @@
     }
   }, 
   {
+    "description": "decode downlink set M-Bus push parameters", 
+    "type": "downlink-decode", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "5B09000000CD2C1007000000000DFF10053C00FE0812"
     }, 
-    "type": "downlink-decode", 
-    "description": "decode downlink set M-Bus push parameters", 
     "output": {
       "errors": [], 
       "data": {
@@ -652,13 +807,13 @@
     }
   }, 
   {
+    "description": "decode downlink with unrecognized command body", 
+    "type": "downlink-decode", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:33:00.000Z", 
       "bytes": "5B01020304CD2C100700000000"
     }, 
-    "type": "downlink-decode", 
-    "description": "decode downlink with unrecognized command body", 
     "output": {
       "errors": [], 
       "data": {
@@ -675,13 +830,13 @@
     }
   }, 
   {
+    "description": "fail decode downlink with truncated long header", 
+    "type": "downlink-decode", 
     "input": {
       "fPort": 20, 
       "recvTime": "2026-02-02T11:34:00.000Z", 
       "bytes": "5B01020304CD2C10070000"
     }, 
-    "type": "downlink-decode", 
-    "description": "fail decode downlink with truncated long header", 
     "output": {
       "errors": [
         "Invalid downlink payload: truncated long header"
@@ -690,6 +845,8 @@
     }
   }, 
   {
+    "description": "fail encode downlink with non numeric push interval", 
+    "type": "downlink-encode", 
     "input": {
       "data": {
         "command": "setHourlyPush", 
@@ -697,8 +854,6 @@
         "frozenDataCount": 12
       }
     }, 
-    "type": "downlink-encode", 
-    "description": "fail encode downlink with non numeric push interval", 
     "output": {
       "errors": [
         "Invalid downlink: pushIntervalMinutes must be an integer between 0 and 65535"
