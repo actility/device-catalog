@@ -1,5 +1,5 @@
 /*
- * KAIFA MA408 ultrasonic water meter codec.
+ * KAIFA MA403 / MA408 water meter codec.
  *
  * Application protocol: OMS / EN13757-3 / EN13757-4 over LoRaWAN.
  * Uplink FPorts:

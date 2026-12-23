@@ -1,5 +1,5 @@
 # Commercial name of the model
-name: MA408 Ultrasonic Water Meter
+name: MA408 IoT Ultrasonic Water Meter
 # Functional description of the product. Maximum 500 characters.
 description: Ultrasonic water meter for cold potable water using LoRaWAN Class A (EU868) and the OMS / EN13757 application protocol (compact and format frames), with bidirectional volume, hourly profile, 15-minute profile, alarm and button pushes, and battery status.
 # Logo of the device
@@ -38,7 +38,7 @@ modelId: kaifa:ma408:1
 # Format: `<8 characters max>:<16 characters max>:<digits only>`
 # Be careful: Once you chose a protocolId, it cannot be changed later
 protocolId:
-  - kaifa:ma408:1
+  - kaifa:ma40x:1
 # Informative, maintained by Netmore: true when the driver of the first protocolId above ships a
 # BACnet/Modbus mapping (mapping.json, in Netmore's private catalog), so that the device can be
 # exposed through the BACnet and Modbus gateways. Checked: true requires that mapping.
@@ -55,7 +55,7 @@ sensors:
 # Driver examples
 # A list of examples description that are compatible with this model
 examples:
-  kaifa:ma408:1:
+  kaifa:ma40x:1:
     - uplink 24-hour hourly profile with mixed deltas
     - uplink 24-hour hourly profile with daily freeze at midnight
     - uplink 15-minute forward profile
