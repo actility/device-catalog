@@ -245,6 +245,110 @@
     }
   }, 
   {
+    "description": "uplink alarm push with leak, burst, low temperature and low battery", 
+    "type": "uplink", 
+    "input": {
+      "fPort": 20, 
+      "recvTime": "2026-02-02T10:12:00.000Z", 
+      "bytes": "7A0104000034E914320C2A423256330000976400000246170010980200"
+    }, 
+    "output": {
+      "data": {
+        "acc": 1, 
+        "status": 4, 
+        "configuration": 0, 
+        "statusDetails": {
+          "temporaryError": false, 
+          "permanentError": false, 
+          "powerLow": true, 
+          "applicationStatus": "noError", 
+          "manufacturerSpecific": 0
+        }, 
+        "ci": "0x7a", 
+        "fos": 59700, 
+        "ffc": 12820, 
+        "timestamp": "2026-02-02T10:12:00", 
+        "forwardVolume": 13.142, 
+        "reverseVolume": 25.751, 
+        "alarmDescriptor": 1525250, 
+        "alarmRegister": 170000, 
+        "alarms": {
+          "soaking": true, 
+          "flowReversal": true, 
+          "leakage": true, 
+          "pipeBurst": true, 
+          "lowTemperature": true
+        }, 
+        "alarmList": [
+          "soaking", 
+          "flowReversal", 
+          "leakage", 
+          "pipeBurst", 
+          "lowTemperature"
+        ], 
+        "frameType": "response"
+      }, 
+      "errors": [], 
+      "warnings": []
+    }, 
+    "points": {
+      "volume:1": {
+        "unitId": "m3", 
+        "record": 13.142, 
+        "nature": "forward"
+      }, 
+      "volume:2": {
+        "unitId": "m3", 
+        "record": 25.751, 
+        "nature": "reverse"
+      }, 
+      "leak": {
+        "unitId": "state", 
+        "record": true
+      }, 
+      "status:1": {
+        "unitId": "state", 
+        "record": true, 
+        "nature": "Pipe burst"
+      }, 
+      "status:2": {
+        "unitId": "state", 
+        "record": true, 
+        "nature": "Flow reversal"
+      }, 
+      "status:3": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Overflow"
+      }, 
+      "status:4": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "Tamper"
+      }, 
+      "status:5": {
+        "unitId": "state", 
+        "record": true, 
+        "nature": "Soaking"
+      }, 
+      "status:6": {
+        "unitId": "state", 
+        "record": false, 
+        "nature": "High temperature"
+      }, 
+      "status:7": {
+        "unitId": "state", 
+        "record": true, 
+        "nature": "Low temperature"
+      }, 
+      "status:8": {
+        "unitId": "state", 
+        "record": true, 
+        "nature": "Low battery"
+      }
+    }
+  }, 
+  {
     "description": "uplink press button push", 
     "type": "uplink", 
     "input": {
