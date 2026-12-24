@@ -6,7 +6,7 @@
  *   - 0x70 (112): 24-hour hourly profile (compact time base + base volume + up to 24 net deltas).
  *   - 0x1C (28):  24-hour hourly profile with a 3-hour block index (alternate hourly format).
  *   - 0x14 (20):  OMS frames with the full header (15-minute profile, alarm, button, upgrade report,
- *                 meter responses). Any other FPort is rejected.
+ *                 replies to settings). Any other FPort is rejected.
  * Downlinks are OMS long-header frames (CI 0x5B) sent on FPort 0x14.
  *
  * Only the Node.js Buffer API and standard builtins are used (no external module).
@@ -19,7 +19,6 @@ var FPORT_OMS_SHORT_HEADER = 0x14;
 var CI_SHORT_HEAD_FULL = 0x7A;
 var CI_SHORT_HEAD_COMPACT = 0x7B;
 var CI_SHORT_HEAD_FORMAT = 0x6A;
-var CI_RESPONSE_SHORT_HEADER = 0x7A;
 var CI_SETTING_RESPONSE = 0x6E;
 var CI_APPLICATION_ERROR = 0x6E;
 var CI_DOWNLINK_LONG_HEADER = 0x5B;
@@ -427,9 +426,8 @@ function decodeUplink(input) {
             result.data = oms;
             if (raw[0] === CI_SETTING_RESPONSE || raw[0] === CI_APPLICATION_ERROR) {
                 result.data.frameType = "meterResponse";
-            } else if (raw[0] === CI_RESPONSE_SHORT_HEADER) {
-                result.data.frameType = "response";
             } else {
+                // FPort 20 carries SND_NR frames (EN 13757), which are pushes.
                 result.data.frameType = "push";
             }
         }
