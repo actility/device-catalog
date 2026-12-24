@@ -1,0 +1,58 @@
+# Commercial name of the model
+name: LW006 Smart Badge
+# Functional description of the product. Maximum 500 characters.
+description: "LoRaWAN smart badge with BLE, WiFi and GPS positioning, SOS and Man Down alarms, and standby, timing, periodic and motion working modes."
+# Device image, 256x256 PNG on white background
+logo: moko-lw006.png
+deviceProfileIds:
+  - id: moko_RFGroup1_1.0.3a_classA
+maxTxPower:
+minTxPower:
+maxTxEIRP:
+minTxEIRP:
+motionIndicator: walking_speed
+LoRaWANCertified: false
+modelId: moko:lw006:1
+protocolId:
+  - moko:lw006:1
+supportedBACnetModbus: false
+specificationURL: https://www.mokosmart.com/lw006-lorawan-smart-badge/
+userGuideURL:
+sensors:
+examples:
+  moko:lw006:1:
+    - heartbeat in periodic mode, UTC+2
+    - device information while charging
+    - heartbeat with negative temperature
+    - shutdown because the battery ran out
+    - low power prompt at 20 percent
+    - event - SOS alarm started
+    - GPS limit payload after a downlink position request
+    - location fixed with GPS
+    - location fixed with negative latitude
+    - location fixed with two WiFi access points
+    - location failure - GPS timeout with unknown PDOP
+    - location failure - WiFi timeout lists scanned access points
+    - command response - periodic interval configured
+    - command response - configuration failed
+    - command response - periodic interval read back
+    - fail decode heartbeat that is too short
+    - fail decode unsupported port
+    - encode periodic interval of 1 minute
+    - encode periodic interval of 5 minutes
+    - encode working mode periodic
+    - encode uplink strategy with ADR on and DR0 to DR5
+    - encode position request
+    - encode alarm trigger
+    - encode alarm exit
+    - encode reboot
+    - fail encode interval of zero minutes
+    - fail encode two commands in one downlink
+    - decode periodic interval downlink
+    - decode position request downlink
+    - decode read request for the periodic interval
+    - fail decode downlink with wrong data length
+
+LoRaWANRelay:
+  canOperateAsARelay: false
+  defaultRelayActivation: false

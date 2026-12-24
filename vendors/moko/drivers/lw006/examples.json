@@ -1,0 +1,856 @@
+[
+  {
+    "type": "uplink",
+    "description": "heartbeat in periodic mode, UTC+2",
+    "input": {
+      "bytes": [
+        90,
+        24,
+        101,
+        83,
+        241,
+        0,
+        4,
+        2,
+        0
+      ],
+      "fPort": 3,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "heartbeat",
+        "batteryPct": 90,
+        "charging": false,
+        "temperature": 24,
+        "timestamp": "2023-11-14T22:13:20.000Z",
+        "timezone": 2,
+        "workingMode": "periodic",
+        "auxOperation": "none"
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "device information while charging",
+    "input": {
+      "bytes": [
+        228,
+        21,
+        133,
+        35,
+        2,
+        0
+      ],
+      "fPort": 1,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "device_info",
+        "batteryPct": 100,
+        "charging": true,
+        "temperature": 21,
+        "firmwareVersion": "V2.0.5",
+        "hardwareVersion": "V2.3",
+        "workingMode": "periodic",
+        "auxOperation": "none"
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "heartbeat with negative temperature",
+    "input": {
+      "bytes": [
+        90,
+        230,
+        101,
+        83,
+        241,
+        0,
+        0,
+        2,
+        0
+      ],
+      "fPort": 3,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "heartbeat",
+        "batteryPct": 90,
+        "charging": false,
+        "temperature": -26,
+        "timestamp": "2023-11-14T22:13:20.000Z",
+        "timezone": 0,
+        "workingMode": "periodic",
+        "auxOperation": "none"
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "shutdown because the battery ran out",
+    "input": {
+      "bytes": [
+        0,
+        13,
+        107,
+        11,
+        64,
+        175,
+        0,
+        2,
+        0,
+        3
+      ],
+      "fPort": 2,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "shutdown",
+        "batteryPct": 0,
+        "charging": false,
+        "temperature": 13,
+        "timestamp": "2026-11-28T20:59:27.000Z",
+        "timezone": 0,
+        "workingMode": "periodic",
+        "auxOperation": "none",
+        "shutdownReason": "battery_empty"
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "low power prompt at 20 percent",
+    "input": {
+      "bytes": [
+        15,
+        24,
+        101,
+        83,
+        241,
+        0,
+        4,
+        2,
+        0,
+        20
+      ],
+      "fPort": 4,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "low_power",
+        "batteryPct": 15,
+        "charging": false,
+        "temperature": 24,
+        "timestamp": "2023-11-14T22:13:20.000Z",
+        "timezone": 2,
+        "workingMode": "periodic",
+        "auxOperation": "none",
+        "lowPowerThresholdPct": 20
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "event - SOS alarm started",
+    "input": {
+      "bytes": [
+        80,
+        101,
+        83,
+        241,
+        0,
+        4,
+        5
+      ],
+      "fPort": 5,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "event",
+        "batteryPct": 80,
+        "charging": false,
+        "timestamp": "2023-11-14T22:13:20.000Z",
+        "timezone": 2,
+        "eventType": "sos_alarm_start"
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "GPS limit payload after a downlink position request",
+    "input": {
+      "bytes": [
+        32,
+        100,
+        24,
+        81,
+        235,
+        90,
+        10,
+        87,
+        254,
+        164,
+        12
+      ],
+      "fPort": 6,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "gps_limit",
+        "positioningType": "downlink_position",
+        "ageSeconds": 100,
+        "latitude": 40.802185,
+        "longitude": 17.353898,
+        "pdop": 1.2
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "location fixed with GPS",
+    "input": {
+      "bytes": [
+        80,
+        0,
+        16,
+        3,
+        32,
+        9,
+        24,
+        81,
+        235,
+        90,
+        10,
+        87,
+        254,
+        164,
+        12
+      ],
+      "fPort": 8,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "location_fixed",
+        "batteryPct": 80,
+        "charging": false,
+        "ageSeconds": 16,
+        "positioningType": "working_mode",
+        "fixType": "gps",
+        "workingMode": "periodic",
+        "auxOperation": "none",
+        "latitude": 40.802185,
+        "longitude": 17.353898,
+        "pdop": 1.2
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "location fixed with negative latitude",
+    "input": {
+      "bytes": [
+        80,
+        0,
+        0,
+        3,
+        32,
+        9,
+        248,
+        164,
+        50,
+        235,
+        10,
+        87,
+        254,
+        164,
+        12
+      ],
+      "fPort": 8,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "location_fixed",
+        "batteryPct": 80,
+        "charging": false,
+        "ageSeconds": 0,
+        "positioningType": "working_mode",
+        "fixType": "gps",
+        "workingMode": "periodic",
+        "auxOperation": "none",
+        "latitude": -12.3456789,
+        "longitude": 17.353898,
+        "pdop": 1.2
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "location fixed with two WiFi access points",
+    "input": {
+      "bytes": [
+        80,
+        0,
+        5,
+        0,
+        32,
+        14,
+        200,
+        170,
+        187,
+        204,
+        221,
+        238,
+        255,
+        180,
+        17,
+        34,
+        51,
+        68,
+        85,
+        102
+      ],
+      "fPort": 8,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "location_fixed",
+        "batteryPct": 80,
+        "charging": false,
+        "ageSeconds": 5,
+        "positioningType": "working_mode",
+        "fixType": "wifi",
+        "workingMode": "periodic",
+        "auxOperation": "none",
+        "wifi": [
+          {
+            "mac": "AA:BB:CC:DD:EE:FF",
+            "rssi": -56
+          },
+          {
+            "mac": "11:22:33:44:55:66",
+            "rssi": -76
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "location failure - GPS timeout with unknown PDOP",
+    "input": {
+      "bytes": [
+        80,
+        0,
+        2,
+        0,
+        6,
+        5,
+        255,
+        40,
+        38,
+        36,
+        32
+      ],
+      "fPort": 9,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "location_failure",
+        "batteryPct": 80,
+        "charging": false,
+        "positioningType": "working_mode",
+        "workingMode": "periodic",
+        "auxOperation": "none",
+        "failureReason": "gps_timeout",
+        "pdop": null,
+        "gpsCn": [
+          40,
+          38,
+          36,
+          32
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "location failure - WiFi timeout lists scanned access points",
+    "input": {
+      "bytes": [
+        80,
+        0,
+        2,
+        0,
+        1,
+        7,
+        170,
+        187,
+        204,
+        221,
+        238,
+        255,
+        200
+      ],
+      "fPort": 9,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "location_failure",
+        "batteryPct": 80,
+        "charging": false,
+        "positioningType": "working_mode",
+        "workingMode": "periodic",
+        "auxOperation": "none",
+        "failureReason": "wifi_timeout",
+        "wifi": [
+          {
+            "mac": "AA:BB:CC:DD:EE:FF",
+            "rssi": -56
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "command response - periodic interval configured",
+    "input": {
+      "bytes": [
+        237,
+        1,
+        65,
+        1,
+        1
+      ],
+      "fPort": 10,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "command_response",
+        "command": "0x41",
+        "field": "reportIntervalMin",
+        "success": true
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "command response - configuration failed",
+    "input": {
+      "bytes": [
+        237,
+        1,
+        65,
+        1,
+        0
+      ],
+      "fPort": 10,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "command_response",
+        "command": "0x41",
+        "field": "reportIntervalMin",
+        "success": false
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "command response - periodic interval read back",
+    "input": {
+      "bytes": [
+        237,
+        0,
+        65,
+        2,
+        0,
+        100
+      ],
+      "fPort": 10,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "messageType": "command_response",
+        "command": "0x41",
+        "field": "reportIntervalMin",
+        "reportIntervalMin": 100
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "fail decode heartbeat that is too short",
+    "input": {
+      "bytes": [
+        90,
+        24
+      ],
+      "fPort": 3,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "errors": [
+        "payload too short for port 3: 2 < 9 bytes"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "type": "uplink",
+    "description": "fail decode unsupported port",
+    "input": {
+      "bytes": [
+        0
+      ],
+      "fPort": 42,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "errors": [
+        "unsupported fPort 42"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "encode periodic interval of 1 minute",
+    "input": {
+      "data": {
+        "reportIntervalMin": 1
+      }
+    },
+    "output": {
+      "bytes": [
+        237,
+        1,
+        65,
+        2,
+        0,
+        1
+      ],
+      "fPort": 10,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "encode periodic interval of 5 minutes",
+    "input": {
+      "data": {
+        "reportIntervalMin": 5
+      }
+    },
+    "output": {
+      "bytes": [
+        237,
+        1,
+        65,
+        2,
+        0,
+        5
+      ],
+      "fPort": 10,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "encode working mode periodic",
+    "input": {
+      "data": {
+        "workingMode": "periodic"
+      }
+    },
+    "output": {
+      "bytes": [
+        237,
+        1,
+        27,
+        1,
+        2
+      ],
+      "fPort": 10,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "encode uplink strategy with ADR on and DR0 to DR5",
+    "input": {
+      "data": {
+        "uplinkStrategy": {
+          "adr": true,
+          "transmissions": 1,
+          "drMin": 0,
+          "drMax": 5
+        }
+      }
+    },
+    "output": {
+      "bytes": [
+        237,
+        1,
+        155,
+        4,
+        1,
+        1,
+        0,
+        5
+      ],
+      "fPort": 10,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "encode position request",
+    "input": {
+      "data": {
+        "positionNow": true
+      }
+    },
+    "output": {
+      "bytes": [
+        237,
+        1,
+        241,
+        0
+      ],
+      "fPort": 10,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "encode alarm trigger",
+    "input": {
+      "data": {
+        "alarm": true
+      }
+    },
+    "output": {
+      "bytes": [
+        237,
+        1,
+        242,
+        1,
+        1
+      ],
+      "fPort": 10,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "encode alarm exit",
+    "input": {
+      "data": {
+        "alarm": false
+      }
+    },
+    "output": {
+      "bytes": [
+        237,
+        1,
+        242,
+        1,
+        0
+      ],
+      "fPort": 10,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "encode reboot",
+    "input": {
+      "data": {
+        "reboot": true
+      }
+    },
+    "output": {
+      "bytes": [
+        237,
+        1,
+        17,
+        0
+      ],
+      "fPort": 10,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "fail encode interval of zero minutes",
+    "input": {
+      "data": {
+        "reportIntervalMin": 0
+      }
+    },
+    "output": {
+      "errors": [
+        "reportIntervalMin must be an integer 1..14400 (minutes)"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-encode",
+    "description": "fail encode two commands in one downlink",
+    "input": {
+      "data": {
+        "reportIntervalMin": 1,
+        "alarm": true
+      }
+    },
+    "output": {
+      "errors": [
+        "exactly one command per downlink, got: reportIntervalMin, alarm"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-decode",
+    "description": "decode periodic interval downlink",
+    "input": {
+      "bytes": [
+        237,
+        1,
+        65,
+        2,
+        0,
+        5
+      ],
+      "fPort": 10,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "reportIntervalMin": 5
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-decode",
+    "description": "decode position request downlink",
+    "input": {
+      "bytes": [
+        237,
+        1,
+        241,
+        0
+      ],
+      "fPort": 10,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "positionNow": true
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-decode",
+    "description": "decode read request for the periodic interval",
+    "input": {
+      "bytes": [
+        237,
+        0,
+        65,
+        0
+      ],
+      "fPort": 10,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "data": {
+        "read": "reportIntervalMin"
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  {
+    "type": "downlink-decode",
+    "description": "fail decode downlink with wrong data length",
+    "input": {
+      "bytes": [
+        237,
+        1,
+        65,
+        3,
+        0,
+        5
+      ],
+      "fPort": 10,
+      "recvTime": "2026-11-30T10:00:00.000+00:00"
+    },
+    "output": {
+      "errors": [
+        "length mismatch: LEN=3, payload data=2"
+      ],
+      "warnings": []
+    }
+  }
+]
